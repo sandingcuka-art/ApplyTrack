@@ -8,7 +8,7 @@ Applications come with job ads, recruiter emails and your own notes, each with i
 What it does
 You paste in any messy text, and ApplyTrack uses AI to write a short summary and pull out action items, with an owner and due date where the text gives them. It saves those items in one list, sorted by due date, where you can edit them or mark them done.
 
-#steps
+# steps
 
 1. Set up (GitHub and your computer)
 Create a public repo called applytrack and clone it. Add a .gitignore containing .env, .streamlit/secrets.toml, *.db and venv/, then create a virtual environment and run pip install streamlit google-genai.
