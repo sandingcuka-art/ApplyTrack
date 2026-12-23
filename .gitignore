@@ -1,0 +1,6 @@
+.env
+.streamlit/secrets.toml
+*.db
+venv/
+__pycache__/
+*.pyc
