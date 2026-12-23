@@ -1,38 +1,53 @@
 # ApplyTrack
 
-ApplyTrack is a small AI-powered organiser for job hunting. This describes what you're planning to build, so update it to match what actually works before you submit.
+ApplyTrack is a small Streamlit app that turns messy job-hunting notes into a structured action list using Gemini.
 
-The problem
-Applications come with job ads, recruiter emails and your own notes, each with its own tasks and closing dates. It's easy to lose track of what's due and what you've already done.
+## Features
 
-What it does
-You paste in any messy text, and ApplyTrack uses AI to write a short summary and pull out action items, with an owner and due date where the text gives them. It saves those items in one list, sorted by due date, where you can edit them or mark them done.
+- Paste recruiter emails, meeting notes, or voice transcripts.
+- Generate a short summary and action items.
+- Save actions in a local SQLite database.
+- Sort dated actions first and undated actions last.
+- Edit, complete, or delete actions.
 
-# steps
+## Setup
 
-1. Set up (GitHub and your computer)
-Create a public repo called applytrack and clone it. Add a .gitignore containing .env, .streamlit/secrets.toml, *.db and venv/, then create a virtual environment and run pip install streamlit google-genai.
+1. Create and activate a virtual environment:
 
-2. Get an AI key
-Create a free key in Google AI Studio and save it as GEMINI_API_KEY in .streamlit/secrets.toml. Check there which models are currently free.
+   ```bash
+   python3 -m venv venv
+   source venv/bin/activate
+   ```
 
-3. Build the screen (app.py)
-Add a title, a text box for notes and an "Organise" button. Run it with streamlit run app.py.
+2. Install dependencies:
 
-4. Connect the AI (ai.py)
-Send the notes and today's date to the model. Ask for JSON with a summary and a list of actions, each with task, owner and due_date, using null when the text doesn't say.
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-5. Save the items (db.py)
-Create a SQLite table with id, task, owner, due_date, done and source_note.
+3. Create `.streamlit/secrets.toml` and add a Gemini API key:
 
-6. Show and manage the list
-Sort by due date, with undated items at the bottom. Let yourself edit items and tick them off.
+   ```toml
+   GEMINI_API_KEY = "your-key-here"
+   GEMINI_MODEL = "gemini-3.5-flash-lite"
+   ```
 
-7. Handle problems
-Show a clear message for empty text, a failed AI call or a reply that isn't valid JSON.
+4. Run the app:
 
-8. Test with three samples
-Try a recruiter email, hackathon meeting notes and a messy voice-note transcript with no dates. Put them in a samples/ folder, without private details.
+   ```bash
+   streamlit run app.py
+   ```
 
-9. Finish and submit
-Write the README, add requirements.txt, check no keys were committed, and test the run steps from a fresh clone. Then resubmit the form with your repo link.
+## Using the app
+
+Paste notes into the text box and select **Organise**. Review the generated summary and action items, then edit or complete actions as needed.
+
+The local database is stored in `applytrack.db`. It and the secrets file are ignored by Git.
+
+## Sample notes
+
+Three non-sensitive examples are included in `samples/`:
+
+- `recruiter_email.txt`
+- `hackathon_notes.txt`
+- `voice_note.txt`
