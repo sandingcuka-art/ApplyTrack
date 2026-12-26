@@ -2,6 +2,18 @@
 
 ApplyTrack is a small Streamlit application that turns messy job-search notes into a structured, persistent action list. It accepts recruiter emails, meeting notes, interview feedback, or voice transcripts, then uses Google's Gemini API to extract a short summary and actionable tasks.
 
+## Quick start
+
+From the project folder, run:
+
+```bash
+source venv/bin/activate
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+Open `http://localhost:8501` in your browser. Make sure your Gemini API key is configured in `.streamlit/secrets.toml` before using **Organise**.
+
 ## What it does
 
 - Converts unstructured text into concise action items.
@@ -133,6 +145,8 @@ Keep API keys out of source code and do not commit `.streamlit/secrets.toml` to 
 ### 4. Run the app
 
 ```bash
+source venv/bin/activate
+python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
