@@ -4,12 +4,13 @@ ApplyTrack is a small Streamlit application that turns messy job-search notes in
 
 ## Quick start
 
-From the project folder, run:
+Run:
 
 ```bash
+cd ~/ApplyTrack
 source venv/bin/activate
 python -m pip install -r requirements.txt
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 Open `http://localhost:8501` in your browser. Make sure your Gemini API key is configured in `.streamlit/secrets.toml` before using **Organise**.
@@ -145,9 +146,10 @@ Keep API keys out of source code and do not commit `.streamlit/secrets.toml` to 
 ### 4. Run the app
 
 ```bash
+cd ~/ApplyTrack
 source venv/bin/activate
 python -m pip install -r requirements.txt
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 Open the local address shown in the terminal, usually:
